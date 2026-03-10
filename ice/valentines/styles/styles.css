@@ -1,0 +1,458 @@
+/* Add your CSS here to style your valentines day page */
+/* styles/styles.css
+   1970s psychedelic valentine — groovy, colorful, wavy, animated
+   Drop this file in styles/styles.css (your HTML already links to it).
+*/
+
+/* Import a retro / display font from Google Fonts (fallback included) */
+@import url('https://fonts.googleapis.com/css2?family=Fugaz+One&family=Montserrat:wght@300;600&display=swap');
+
+:root{
+  /* psychedelic palette */
+  --bg-1: #1b0b2e;   /* deep eggplant */
+  --bg-2: #ff6b6b;   /* coral-pink */
+  --accent-1: #ffb347; /* orange */
+  --accent-2: #ffd1dc; /* pale pink */
+  --accent-3: #8ee3f5;  /* baby aqua */
+  --leaf: #7bb661;    /* muted green */
+  --text: #fff7ee;
+  --muted: rgba(255,255,255,0.85);
+}
+
+/* General reset + box sizing */
+*{box-sizing:border-box}
+html,body{
+  height:100%;
+  margin:0;
+  padding:0;
+  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: radial-gradient(1200px 600px at 10% 20%, rgba(255,107,107,0.06), transparent 10%),
+              radial-gradient(1000px 500px at 90% 80%, rgba(255,179,71,0.05), transparent 8%),
+              linear-gradient(120deg, var(--bg-1) 0%, #3a0d3d 15%, #5b1e3a 35%, #7a2a46 60%, #ff4b6a 100%);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+
+/* wrapper holds everything and gives a subtle vintage card */
+#wrapper{
+  width: min(1100px, 94%);
+  margin: 36px auto;
+  padding: 28px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  box-shadow:
+    0 8px 30px rgba(11,6,20,0.6),
+    inset 0 1px 0 rgba(255,255,255,0.03);
+  position:relative;
+  overflow:visible;
+}
+
+/* groovy decorative floating rings using pseudo elements */
+#wrapper::before,
+#wrapper::after{
+  content:"";
+  position:absolute;
+  border-radius:50%;
+  filter:blur(10px);
+  opacity:0.18;
+  z-index:0;
+}
+#wrapper::before{
+  width:420px;height:420px;
+  left:-160px;top:-130px;
+  background:conic-gradient(from 90deg, rgba(255,183,71,0.22), rgba(255,107,107,0.12), rgba(142,227,245,0.10));
+  transform:rotate(12deg);
+}
+#wrapper::after{
+  width:360px;height:360px;
+  right:-140px;bottom:-140px;
+  background:radial-gradient(circle at 30% 30%, rgba(255,255,255,0.06), transparent 20%),
+             conic-gradient(from 200deg, rgba(255,107,107,0.12), rgba(123,182,97,0.10));
+  transform:rotate(-12deg);
+}
+
+/* header & nav */
+header{position:relative; z-index:2}
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:12px;
+  padding:10px;
+  margin:0;
+  justify-content:flex-end;
+}
+nav li{
+  padding:10px 18px;
+  border-radius:999px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  backdrop-filter: blur(2px);
+  font-weight:600;
+  letter-spacing:0.8px;
+  text-transform:uppercase;
+  font-size:0.86rem;
+  color:var(--muted);
+  cursor:pointer;
+  transition: all 300ms ease;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+  transform: translateZ(0);
+}
+nav li:hover{
+  color:var(--bg-1);
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+  transform: translateY(-3px) scale(1.03) rotate(-1deg);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.55);
+}
+
+/* main content layout */
+main{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns: 1fr 340px;
+  gap:26px;
+  align-items:start;
+  margin-top:18px;
+}
+
+/* headline: big groovy font with multi-layer text-shadow */
+main h1{
+  font-family: "Fugaz One", "Futura", "Cooper Black", "Arial Black", sans-serif;
+  font-size: clamp(36px, 6.2vw, 86px);
+  margin:6px 0 10px 0;
+  line-height:0.9;
+  color: white;
+  letter-spacing:-2px;
+  text-transform: none;
+  position:relative;
+  z-index:3;
+  display:inline-block;
+  padding:8px 18px;
+  border-radius:14px;
+  background: linear-gradient(45deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  text-shadow:
+    0 6px 0 rgba(0,0,0,0.65),
+    0 1px 0 rgba(255,255,255,0.06),
+    0 18px 40px rgba(255,88,130,0.12);
+  transform:skewX(-6deg);
+}
+
+/* left column (content) tweaks */
+main > section{
+  background:
+    radial-gradient(400px 120px at 10% 0%, rgba(255,255,255,0.02), transparent 10%),
+    linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));
+  padding:18px;
+  border-radius:14px;
+  margin-bottom:18px;
+  color:var(--text);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  border: 1px solid rgba(255,255,255,0.03);
+  position:relative;
+  z-index:2;
+  overflow:hidden;
+}
+
+/* funky titles for sections */
+main section h2{
+  font-family: "Fugaz One", "Futura", "Helvetica";
+  font-size: clamp(18px, 3.2vw, 34px);
+  margin:0 0 8px 0;
+  color:#fff9f4;
+  letter-spacing:1px;
+  transform: skewX(-8deg);
+  display:inline-block;
+  padding:6px 12px;
+  background: linear-gradient(90deg, rgba(255,107,107,0.18), rgba(255,179,71,0.12));
+  border-radius:8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+}
+
+/* paragraph styling with retro letter spacing & playful leading */
+main section p{
+  font-size: 1rem;
+  line-height:1.55;
+  color: #fff8f0;
+  margin:10px 0 0;
+  text-shadow: 0 1px 0 rgba(0,0,0,0.5);
+  letter-spacing:0.2px;
+}
+
+/* right column: image + decorative elements */
+img{
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius: 20px;
+  border: 8px solid rgba(255,255,255,0.06);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6), 0 2px 0 rgba(255,255,255,0.04) inset;
+  transform: rotate(-3deg) translateY(-6px);
+  filter: saturate(1.2) contrast(1.05) hue-rotate(-3deg);
+}
+
+/* create a funky portrait card at top-right (if img is placed there) */
+main > img{
+  max-width:100%;
+  margin-left:auto;
+  margin-top:6px;
+  z-index:3;
+}
+
+/* make sections in the left column stack nicely (when grid collapses) */
+@media (max-width:980px){
+  main{
+    grid-template-columns: 1fr;
+  }
+  main h1{ font-size: clamp(34px, 10vw, 56px); }
+  img{ transform:none; margin: 12px 0; }
+}
+
+/* footer — band of color stripes and retro copyright */
+footer{
+  margin-top:18px;
+  padding:14px 18px;
+  border-radius:12px;
+  text-align:center;
+  font-weight:600;
+  letter-spacing:0.8px;
+  background:
+    linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)),
+    repeating-linear-gradient(90deg, rgba(255,107,107,0.06) 0 20px, rgba(255,179,71,0.04) 20px 40px);
+  color: #fff6f3;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+}
+
+/* Decorative animated hearts floating up the page */
+.heart {
+  --size: 18px;
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  transform: rotate(-45deg);
+  left: 10%;
+  bottom: 0;
+  z-index:1;
+  pointer-events:none;
+}
+.heart::before,
+.heart::after{
+  content:"";
+  position:absolute;
+  width:var(--size);
+  height:var(--size);
+  border-radius:50%;
+  background: radial-gradient(circle at 30% 25%, #fff, rgba(255,255,255,0.15)), linear-gradient(180deg, #ff5b7f, #ff9fb7);
+  top:0;
+  left:50%;
+  transform: translateX(-50%);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+}
+.heart::after{
+  left:0;
+  top:50%;
+}
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(0.9) rotate(-10deg); opacity:0.0; }
+  10% { opacity:1; }
+  50% { transform: translateY(-220px) scale(1.15) rotate(8deg); opacity:0.9; }
+  100% { transform: translateY(-420px) scale(0.7) rotate(22deg); opacity:0; }
+}
+/* dynamically generate several hearts with different positions using nth-child */
+body::after{
+  /* subtle grain overlay */
+  content:"";
+  pointer-events:none;
+  position:fixed;
+  left:0;right:0;top:0;bottom:0;
+  background-image: radial-gradient(rgba(255,255,255,0.01) 1px, transparent 1px);
+  background-size: 6px 6px;
+  opacity:0.6;
+  mix-blend-mode: overlay;
+}
+
+/* Animated color cycle for headings / accents */
+@keyframes hueShift {
+  0% { filter: hue-rotate(0deg); }
+  50% { filter: hue-rotate(30deg); }
+  100% { filter: hue-rotate(0deg); }
+}
+main h1 { animation: hueShift 9s ease-in-out infinite; }
+
+/* A little "wiggle" micro-interaction for headings and nav on hover */
+@keyframes wiggle {
+  0% { transform: rotate(-1deg); }
+  50% { transform: rotate(2deg); }
+  100% { transform: rotate(-1deg); }
+}
+nav li:active, main h1:active { animation: wiggle 250ms ease; }
+
+/* Add retro badges behind each section (pseudo elements) */
+main > section::before{
+  content:"";
+  position:absolute;
+  width: 160px;
+  height: 160px;
+  right: -60px;
+  top:-50px;
+  z-index:0;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.02), transparent 30%),
+              conic-gradient(from 120deg, rgba(255,107,107,0.08), rgba(255,179,71,0.06));
+  transform: rotate(-20deg);
+  filter: blur(6px);
+  border-radius: 50%;
+  opacity:0.9;
+}
+
+/* small responsive improvements */
+@media (max-width:600px){
+  nav ul { justify-content:center; flex-wrap:wrap; gap:8px; }
+  nav li { padding:8px 12px; font-size:0.82rem; }
+  main section p { font-size:0.95rem; }
+}
+
+/* Utility: give the page a subtle vintage film border on very large screens */
+@media (min-width:1400px){
+  body{
+    background-image:
+      radial-gradient(1200px 600px at 10% 20%, rgba(255,107,107,0.04), transparent 10%),
+      radial-gradient(1000px 500px at 90% 80%, rgba(255,179,71,0.03), transparent 8%),
+      linear-gradient(120deg, #20041f 0%, #3a0d3d 35%, #ff4b6a 100%);
+  }
+}
+
+/* Small accessibility: focus outlines for keyboard users */
+:focus{ outline: 3px dashed rgba(255,255,255,0.15); outline-offset:4px; border-radius:6px; }
+
+
+/* ====== SVG Swirls & Rainbows (append to styles/styles.css) ====== */
+
+/* helper: smoother animations */
+.svg-deco {
+  will-change: transform, opacity;
+}
+
+/* big arcing rainbow across the top (body::before) */
+body::before{
+  content:"";
+  position:fixed;
+  left:-10%;
+  right:-10%;
+  top:-6%;
+  height:28vh;
+  z-index:0;
+  pointer-events:none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 400' preserveAspectRatio='none'><defs><linearGradient id='rg1' x1='0' x2='1' y1='0' y2='0'><stop offset='0%' stop-color='%23ff5b7f'/><stop offset='20%' stop-color='%23ff9fb7'/><stop offset='40%' stop-color='%23ffd166'/><stop offset='60%' stop-color='%238ee3f5'/><stop offset='80%' stop-color='%237bb661'/><stop offset='100%' stop-color='%238b5aff'/></linearGradient></defs><path d='M0 300 C 200 40 400 40 800 64 C 1200 88 1400 40 1600 300' stroke='url(%23rg1)' stroke-width='36' stroke-linecap='round' fill='none' opacity='0.95'/><path d='M0 330 C 200 80 400 80 800 104 C 1200 128 1400 80 1600 330' stroke='rgba(255,255,255,0.06)' stroke-width='12' stroke-linecap='round' fill='none'/></svg>");
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+  transform: translateZ(0) scale(1.02);
+  opacity:0.95;
+  mix-blend-mode: screen;
+  animation: rainbowFloat 10s ease-in-out infinite;
+}
+
+/* smaller, spinning swirl behind header (header::before) */
+header::before{
+  content:"";
+  position:absolute;
+  left:-70px;
+  top:-40px;
+  width:260px;
+  height:260px;
+  z-index:0;
+  pointer-events:none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'><defs><radialGradient id='sg1' cx='50%' cy='50%'><stop offset='0%' stop-color='%23ffd1dc'/><stop offset='50%' stop-color='%23ffb347'/><stop offset='100%' stop-color='%23ff6b6b'/></radialGradient></defs><g fill='none' stroke='url(%23sg1)' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'><path d='M150 150 C 180 110 220 100 250 120 C 210 80 170 70 150 50 C 120 20 60 30 50 70 C 28 128 110 160 150 150Z' opacity='0.95'/><path d='M120 170 C 150 140 190 140 220 160' opacity='0.6' stroke-width='8'/></g></svg>");
+  background-size: contain;
+  background-repeat: no-repeat;
+  transform-origin: 50% 50%;
+  animation: spinSlow 18s linear infinite;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.35)) saturate(1.08);
+}
+
+/* long decorative swirl near the main content (main::after) */
+main::after{
+  content:"";
+  position:absolute;
+  right:-40px;
+  bottom:-40px;
+  width:420px;
+  height:420px;
+  z-index:0;
+  pointer-events:none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 420'><defs><linearGradient id='g2' x1='0' x2='1'><stop offset='0%' stop-color='%23ff9fb7'/><stop offset='33%' stop-color='%23ffb347'/><stop offset='66%' stop-color='%238ee3f5'/><stop offset='100%' stop-color='%237bb661'/></linearGradient></defs><g fill='none' stroke='url(%23g2)' stroke-width='18' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='0.85'><path d='M20 300 C 80 120 160 120 220 170 C 280 220 340 200 380 120' /><path d='M60 340 C 120 180 200 180 260 230 C 320 280 380 260 410 180' stroke-width='10' opacity='0.9'/></g></svg>");
+  background-repeat:no-repeat;
+  background-size:contain;
+  transform: rotate(-6deg);
+  animation: floatSlow 11s ease-in-out infinite;
+  mix-blend-mode: overlay;
+  opacity:0.95;
+}
+
+/* small rainbow badge behind footer (footer::before) */
+footer::before{
+  content:"";
+  position:absolute;
+  left:10px;
+  top:-46px;
+  width:180px;
+  height:80px;
+  z-index:0;
+  pointer-events:none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 120'><defs><linearGradient id='rbg' x1='0' x2='1'><stop offset='0' stop-color='%23ff5b7f'/><stop offset='22%' stop-color='%23ff9fb7'/><stop offset='44%' stop-color='%23ffd166'/><stop offset='66%' stop-color='%238ee3f5'/><stop offset='88%' stop-color='%237bb661'/></linearGradient></defs><path d='M10 110 C 80 10 280 10 350 110' stroke='url(%23rbg)' stroke-width='18' fill='none' stroke-linecap='round' /></svg>");
+  background-repeat:no-repeat;
+  background-size:contain;
+  opacity:0.95;
+  transform: translateY(0);
+}
+
+/* tiny animated rainbow highlights on each section header */
+main section h2::after{
+  content:"";
+  display:inline-block;
+  width:64px;
+  height:10px;
+  margin-left:10px;
+  vertical-align:middle;
+  background-image: linear-gradient(90deg, #ff5b7f, #ff9fb7, #ffd166, #8ee3f5, #7bb661);
+  border-radius:999px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.28);
+  transform-origin:center;
+  animation: shimmer 3.6s linear infinite;
+  opacity:0.95;
+}
+
+/* subtle stroke-dash animation on the header swirl to make it look hand-drawn */
+header::before, main::after {
+  mask-image: linear-gradient(#000, #000); /* helps some blending browsers */
+}
+
+/* ====== animations ====== */
+@keyframes spinSlow {
+  0% { transform: rotate(0deg) scale(0.98); opacity:0.95; }
+  50% { transform: rotate(180deg) scale(1.02); opacity:1; }
+  100% { transform: rotate(360deg) scale(0.98); opacity:0.95; }
+}
+@keyframes floatSlow {
+  0% { transform: translateY(0) rotate(-6deg); }
+  50% { transform: translateY(-12px) rotate(-4deg); }
+  100% { transform: translateY(0) rotate(-6deg); }
+}
+@keyframes rainbowFloat {
+  0% { transform: translateY(0) scale(1.02) translateX(0); opacity:0.95; }
+  50% { transform: translateY(-6px) scale(1.03) translateX(1%); opacity:1; }
+  100% { transform: translateY(0) scale(1.02) translateX(0); opacity:0.95; }
+}
+@keyframes shimmer {
+  0% { filter: saturate(1) brightness(1); transform: translateX(-6px) scale(0.98); opacity:0.95; }
+  50% { filter: saturate(1.25) brightness(1.1); transform: translateX(6px) scale(1.02); opacity:1; }
+  100% { filter: saturate(1) brightness(1); transform: translateX(-6px) scale(0.98); opacity:0.95; }
+}
+
+/* reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  body::before, header::before, main::after, footer::before, main section h2::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
